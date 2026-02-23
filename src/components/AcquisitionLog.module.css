@@ -1,0 +1,48 @@
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .logContainer {
+    padding: 12px;
+    height: 220px;
+  }
+}
+
+.title {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.logContainer {
+  background: var(--log-bg);
+  border-radius: 10px;
+  padding: 16px;
+  height: 280px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+
+.logEntry {
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.logTime {
+  color: #9ca3af;
+}
+
+.logHr {
+  color: var(--accent);
+  font-weight: 500;
+}

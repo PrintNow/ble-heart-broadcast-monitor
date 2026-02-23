@@ -1,0 +1,116 @@
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 16px;
+  }
+
+  .error {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .btnPrimary,
+  .btnSecondary,
+  .btnDanger {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+}
+
+.btnPrimary {
+  border: none;
+  background: #111827;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btnPrimary:hover {
+  opacity: 0.85;
+}
+
+.btnSecondary {
+  border: none;
+  background: #e5e7eb;
+  color: #111827;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btnSecondary:hover {
+  opacity: 0.85;
+}
+
+.btnDanger {
+  border: none;
+  background: var(--danger);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btnDanger:hover {
+  opacity: 0.85;
+}
+
+.githubBadge {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--card);
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.githubBadge:hover {
+  color: var(--text-primary);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.githubIcon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  .githubBadge {
+    bottom: 8px;
+    right: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .githubIcon {
+    width: 16px;
+    height: 16px;
+  }
+}

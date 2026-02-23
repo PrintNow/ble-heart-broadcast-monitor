@@ -1,0 +1,99 @@
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .heartValue {
+    font-size: 44px;
+  }
+
+  .actions {
+    margin-top: 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-secondary);
+}
+
+.connected {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.heartValueWrapper {
+  margin-top: 16px;
+}
+
+.heartValue {
+  display: inline-block;
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: text-shadow 0.2s ease-out;
+  animation: heartRatePulse 0.4s ease-out;
+}
+
+.heartValueWithShadow {
+  text-shadow:
+    0 0 20px rgba(239, 68, 68, 0.5),
+    0 0 40px rgba(239, 68, 68, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes heartRatePulse {
+  0% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bpmLabel {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
