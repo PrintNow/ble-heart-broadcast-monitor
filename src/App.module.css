@@ -4,6 +4,12 @@
   padding: 40px;
 }
 
+.themeRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 16px;
@@ -33,8 +39,8 @@
 
 .btnPrimary {
   border: none;
-  background: #111827;
-  color: white;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
@@ -47,8 +53,8 @@
 
 .btnSecondary {
   border: none;
-  background: #e5e7eb;
-  color: #111827;
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-color);
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
@@ -70,7 +76,7 @@
 }
 
 .btnDebug:hover {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--btn-debug-hover);
   color: var(--text-primary);
 }
 
@@ -101,13 +107,13 @@
   background: var(--card);
   border-radius: 8px;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px var(--shadow-sm);
   z-index: 100;
 }
 
 .githubBadge:hover {
   color: var(--text-primary);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 12px var(--shadow-md);
 }
 
 .githubIcon {

@@ -1,4 +1,6 @@
-:root {
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
   --bg: #f3f4f6;
   --card: #ffffff;
   --text-primary: #111827;
@@ -8,6 +10,58 @@
   --log-bg: #f9fafb;
   --success: #10b981;
   --danger: #ef4444;
+  --btn-primary-bg: #111827;
+  --btn-primary-color: #ffffff;
+  --btn-secondary-bg: #e5e7eb;
+  --btn-secondary-color: #111827;
+  --btn-debug-hover: rgba(0, 0, 0, 0.04);
+  --shadow-sm: rgba(0, 0, 0, 0.08);
+  --shadow-md: rgba(0, 0, 0, 0.12);
+  --log-time: #9ca3af;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #111827;
+  --card: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --accent: #f87171;
+  --border: #374151;
+  --log-bg: #1f2937;
+  --success: #34d399;
+  --danger: #f87171;
+  --btn-primary-bg: #f9fafb;
+  --btn-primary-color: #111827;
+  --btn-secondary-bg: #374151;
+  --btn-secondary-color: #f9fafb;
+  --btn-debug-hover: rgba(255, 255, 255, 0.06);
+  --shadow-sm: rgba(0, 0, 0, 0.3);
+  --shadow-md: rgba(0, 0, 0, 0.4);
+  --log-time: #6b7280;
+}
+
+/* Auto: follow system preference */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --bg: #111827;
+    --card: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --accent: #f87171;
+    --border: #374151;
+    --log-bg: #1f2937;
+    --success: #34d399;
+    --danger: #f87171;
+    --btn-primary-bg: #f9fafb;
+    --btn-primary-color: #111827;
+    --btn-secondary-bg: #374151;
+    --btn-secondary-color: #f9fafb;
+    --btn-debug-hover: rgba(255, 255, 255, 0.06);
+    --shadow-sm: rgba(0, 0, 0, 0.3);
+    --shadow-md: rgba(0, 0, 0, 0.4);
+    --log-time: #6b7280;
+  }
 }
 
 * {

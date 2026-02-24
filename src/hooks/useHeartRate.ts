@@ -47,6 +47,7 @@ export function useHeartRate() {
   const [rrIntervalsSupport, setRrIntervalsSupport] = useState<boolean | null>(null);
   const [packetDebug, setPacketDebug] = useState<PacketDebugInfo | null>(null);
   const [logEntries, setLogEntries] = useState<LogEntry[]>([]);
+  const [acquisitionLogClearBefore, setAcquisitionLogClearBefore] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const memoryBufferRef = useRef<HeartRateRecord[]>([]);
@@ -165,7 +166,12 @@ export function useHeartRate() {
 
   const clearLog = useCallback(() => {
     setLogEntries([]);
+    setAcquisitionLogClearBefore(null);
     memoryBufferRef.current = [];
+  }, []);
+
+  const clearAcquisitionLog = useCallback(() => {
+    setAcquisitionLogClearBefore(Date.now());
   }, []);
 
   return {
@@ -174,6 +180,10 @@ export function useHeartRate() {
     rrIntervalsSupport,
     packetDebug,
     logEntries,
+    acquisitionLogEntries: acquisitionLogClearBefore == null
+      ? logEntries
+      : logEntries.filter((e) => e.timestamp > acquisitionLogClearBefore),
+    clearAcquisitionLog,
     error,
     connect,
     disconnect,

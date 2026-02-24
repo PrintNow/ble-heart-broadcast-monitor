@@ -5,9 +5,10 @@ import styles from './AcquisitionLog.module.css';
 
 interface AcquisitionLogProps {
   entries: LogEntry[];
+  onClear?: () => void;
 }
 
-export function AcquisitionLog({ entries }: AcquisitionLogProps) {
+export function AcquisitionLog({ entries, onClear }: AcquisitionLogProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,7 +18,14 @@ export function AcquisitionLog({ entries }: AcquisitionLogProps) {
 
   return (
     <div className={styles.card}>
-      <h4 className={styles.title}>Acquisition Log</h4>
+      <div className={styles.header}>
+        <h4 className={styles.title}>Acquisition Log</h4>
+        {onClear && (
+          <button type="button" onClick={onClear} className={styles.clearBtn}>
+            Clear
+          </button>
+        )}
+      </div>
       <div ref={containerRef} className={styles.logContainer}>
         {entries.map((record, i) =>
           isHeartRateRecord(record) ? (

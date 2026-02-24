@@ -1,18 +1,23 @@
 import { useState } from 'react';
-import { AcquisitionLog, HeartRateCard, HeartRateChart, PacketDebugPanel } from './components';
+import { AcquisitionLog, HeartRateCard, HeartRateChart, PacketDebugPanel, ThemeSwitcher } from './components';
 import { useFavicon } from './hooks/useFavicon';
 import { useHeartRate } from './hooks/useHeartRate';
+import { useTheme } from './hooks/useTheme';
 import { isHeartRateRecord } from './types/heartRate';
 import styles from './App.module.css';
 
 function App() {
   const [debugExpanded, setDebugExpanded] = useState(false);
-  const { connected, heartRate, rrIntervalsSupport, packetDebug, logEntries, error, connect, disconnect, clearLog } = useHeartRate();
+  const { mode, setMode } = useTheme();
+  const { connected, heartRate, rrIntervalsSupport, packetDebug, logEntries, acquisitionLogEntries, clearAcquisitionLog, error, connect, disconnect, clearLog } = useHeartRate();
 
   useFavicon(connected, heartRate);
 
   return (
     <div className={styles.container}>
+      <div className={styles.themeRow}>
+        <ThemeSwitcher mode={mode} onChange={setMode} />
+      </div>
       <a
         href="https://github.com/PrintNow/ble-heart-broadcast-monitor"
         target="_blank"
@@ -47,8 +52,14 @@ function App() {
                 Connect
               </button>
             )}
-            <button type="button" onClick={clearLog} className={styles.btnSecondary}>
-              Clear Log
+            <button
+              type="button"
+              onClick={() => {
+                if (confirm('Reset all data (log and chart)?')) clearLog();
+              }}
+              className={styles.btnSecondary}
+            >
+              Reset
             </button>
             {connected && (
               <button
@@ -70,7 +81,7 @@ function App() {
 
       <HeartRateChart entries={logEntries.filter(isHeartRateRecord)} />
 
-      <AcquisitionLog entries={logEntries} />
+      <AcquisitionLog entries={acquisitionLogEntries} onClear={clearAcquisitionLog} />
     </div>
   );
 }

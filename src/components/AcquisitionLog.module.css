@@ -16,10 +16,32 @@
   }
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
 .title {
-  margin: 0 0 16px 0;
+  margin: 0;
   font-size: 1rem;
   font-weight: 600;
+}
+
+.clearBtn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  background: var(--btn-debug-hover);
+  color: var(--text-primary);
 }
 
 .logContainer {
@@ -39,7 +61,7 @@
 }
 
 .logTime {
-  color: #9ca3af;
+  color: var(--log-time);
 }
 
 .logHr {
