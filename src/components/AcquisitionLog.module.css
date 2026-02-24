@@ -46,3 +46,13 @@
   color: var(--accent);
   font-weight: 500;
 }
+
+.logConnection .logConnected {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.logConnection .logDisconnected {
+  color: var(--text-secondary);
+  font-weight: 500;
+}

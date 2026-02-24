@@ -1,6 +1,7 @@
-import { AcquisitionLog, HeartRateCard } from './components';
+import { AcquisitionLog, HeartRateCard, HeartRateChart } from './components';
 import { useFavicon } from './hooks/useFavicon';
 import { useHeartRate } from './hooks/useHeartRate';
+import { isHeartRateRecord } from './types/heartRate';
 import styles from './App.module.css';
 
 function App() {
@@ -51,6 +52,8 @@ function App() {
       />
 
       {error && <div className={styles.error}>{error}</div>}
+
+      <HeartRateChart entries={logEntries.filter(isHeartRateRecord)} />
 
       <AcquisitionLog entries={logEntries} />
     </div>
