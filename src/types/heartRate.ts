@@ -1,12 +1,17 @@
-/** 心率采集记录 */
+/** RR-interval in ms, for HRV calculation */
+export type RRIntervalMs = number;
+
+/** Heart rate record */
 export interface HeartRateRecord {
   timestamp: number;
   time: string;
   hr: number;
   raw: string;
+  /** RR-intervals (ms), present if device supports */
+  rrIntervals?: RRIntervalMs[];
 }
 
-/** 连接/断开日志 */
+/** Connection log entry */
 export interface ConnectionLogEntry {
   timestamp: number;
   time: string;
@@ -19,8 +24,19 @@ export function isHeartRateRecord(entry: LogEntry): entry is HeartRateRecord {
   return 'hr' in entry;
 }
 
-/** BLE 心率服务 UUID */
+/** Packet debug info */
+export interface PacketDebugInfo {
+  raw: string;
+  length: number;
+  flags: number;
+  flagsBinary: string;
+  hrFormat: 'UINT8' | 'UINT16';
+  energyExpended: boolean;
+  rrInterval: boolean;
+}
+
+/** BLE Heart Rate Service UUID */
 export const HEART_RATE_SERVICE = 'heart_rate';
 
-/** BLE 心率测量特征 UUID */
+/** BLE Heart Rate Measurement characteristic UUID */
 export const HEART_RATE_MEASUREMENT_CHAR = 'heart_rate_measurement';

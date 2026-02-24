@@ -1,5 +1,5 @@
 /**
- * 将 ArrayBuffer 转为十六进制字符串
+ * Convert ArrayBuffer to hex string
  */
 export function bufferToHex(buffer: ArrayBufferLike): string {
   return [...new Uint8Array(buffer)]

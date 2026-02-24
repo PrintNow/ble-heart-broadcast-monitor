@@ -114,7 +114,7 @@ export function HeartRateChart({ entries }: HeartRateChartProps) {
           preserveAspectRatio="xMidYMid meet"
           aria-label="Heart rate over time chart"
         >
-          {/* 区间背景 */}
+          {/* Zone bands */}
           <g>
             {zoneBands.map((z) => (
               <rect
@@ -128,7 +128,7 @@ export function HeartRateChart({ entries }: HeartRateChartProps) {
               />
             ))}
           </g>
-          {/* Y 轴刻度 */}
+          {/* Y-axis ticks */}
           <g className={styles.axis}>
             {yTicks.map((tick) => {
               const y = height - CHART_PADDING.bottom - ((tick - yAxisMin) / (yAxisMax - yAxisMin)) * (height - CHART_PADDING.top - CHART_PADDING.bottom);
@@ -150,7 +150,7 @@ export function HeartRateChart({ entries }: HeartRateChartProps) {
               );
             })}
           </g>
-          {/* 心率曲线 */}
+          {/* Heart rate line */}
           {pathD && (
             <path
               d={pathD}

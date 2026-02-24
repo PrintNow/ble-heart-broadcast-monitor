@@ -1,16 +1,23 @@
-import { AcquisitionLog, HeartRateCard, HeartRateChart } from './components';
+import { useState } from 'react';
+import { AcquisitionLog, HeartRateCard, HeartRateChart, PacketDebugPanel, ThemeSwitcher } from './components';
 import { useFavicon } from './hooks/useFavicon';
 import { useHeartRate } from './hooks/useHeartRate';
+import { useTheme } from './hooks/useTheme';
 import { isHeartRateRecord } from './types/heartRate';
 import styles from './App.module.css';
 
 function App() {
-  const { connected, heartRate, logEntries, error, connect, disconnect, clearLog } = useHeartRate();
+  const [debugExpanded, setDebugExpanded] = useState(false);
+  const { mode, setMode } = useTheme();
+  const { connected, heartRate, rrIntervalsSupport, packetDebug, logEntries, acquisitionLogEntries, clearAcquisitionLog, error, connect, disconnect, clearLog } = useHeartRate();
 
   useFavicon(connected, heartRate);
 
   return (
     <div className={styles.container}>
+      <div className={styles.themeRow}>
+        <ThemeSwitcher mode={mode} onChange={setMode} />
+      </div>
       <a
         href="https://github.com/PrintNow/ble-heart-broadcast-monitor"
         target="_blank"
@@ -33,6 +40,7 @@ function App() {
         statusText={connected ? 'Connected' : 'Disconnected'}
         connected={connected}
         heartRate={heartRate}
+        rrIntervalsSupport={rrIntervalsSupport}
         actions={
           <>
             {connected ? (
@@ -44,18 +52,36 @@ function App() {
                 Connect
               </button>
             )}
-            <button type="button" onClick={clearLog} className={styles.btnSecondary}>
-              Clear Log
+            <button
+              type="button"
+              onClick={() => {
+                if (confirm('Reset all data (log and chart)?')) clearLog();
+              }}
+              className={styles.btnSecondary}
+            >
+              Reset
             </button>
+            {connected && (
+              <button
+                type="button"
+                onClick={() => setDebugExpanded((v) => !v)}
+                className={styles.btnDebug}
+                title={debugExpanded ? 'Collapse debug' : 'Expand debug'}
+              >
+                {debugExpanded ? '▲ Debug' : '▼ Debug'}
+              </button>
+            )}
           </>
         }
       />
 
       {error && <div className={styles.error}>{error}</div>}
 
+      {connected && debugExpanded && <PacketDebugPanel info={packetDebug} />}
+
       <HeartRateChart entries={logEntries.filter(isHeartRateRecord)} />
 
-      <AcquisitionLog entries={logEntries} />
+      <AcquisitionLog entries={acquisitionLogEntries} onClear={clearAcquisitionLog} />
     </div>
   );
 }

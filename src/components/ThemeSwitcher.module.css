@@ -1,0 +1,31 @@
+.wrapper {
+  display: inline-flex;
+  background: var(--log-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 0;
+}
+
+.option {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.option:hover {
+  color: var(--text-primary);
+  background: var(--btn-debug-hover);
+}
+
+.option.active {
+  background: var(--card);
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: 0 1px 2px var(--shadow-sm);
+}

@@ -1,5 +1,5 @@
 /**
- * Web Bluetooth API 类型扩展
+ * Web Bluetooth API type extensions
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API
  */
 interface BluetoothDeviceEventMap {

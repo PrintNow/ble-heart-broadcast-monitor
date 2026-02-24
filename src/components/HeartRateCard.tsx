@@ -7,10 +7,11 @@ interface HeartRateCardProps {
   statusText: string;
   connected: boolean;
   heartRate: number | null;
+  rrIntervalsSupport?: boolean | null;
   actions: ReactNode;
 }
 
-export function HeartRateCard({ title, statusText, connected, heartRate, actions }: HeartRateCardProps) {
+export function HeartRateCard({ title, statusText, connected, heartRate, rrIntervalsSupport, actions }: HeartRateCardProps) {
   const [showShadow, setShowShadow] = useState(false);
 
   useEffect(() => {
@@ -37,6 +38,14 @@ export function HeartRateCard({ title, statusText, connected, heartRate, actions
         </span>
       </div>
       <div className={styles.bpmLabel}>BPM</div>
+
+      {connected && rrIntervalsSupport !== null && (
+        <div className={styles.rrStatus}>
+          RR-Interval (HRV): <span className={rrIntervalsSupport ? styles.rrSupported : styles.rrUnsupported}>
+            {rrIntervalsSupport ? '✓ Supported' : '✗ Not supported'}
+          </span>
+        </div>
+      )}
 
       <div className={styles.actions}>{actions}</div>
     </div>

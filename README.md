@@ -1,35 +1,35 @@
 # BLE Heart Rate Broadcast Monitor
 
-基于 Web Bluetooth API 的 BLE 心率采集与展示应用，使用 Vite + TypeScript + React 构建。
+BLE heart rate acquisition and display app based on Web Bluetooth API, built with Vite + TypeScript + React.
 
-## 功能
+## Features
 
-- 通过 BLE 连接支持心率广播的设备（如心率带、手环）
-- 实时显示心率 (BPM)
-- 采集日志：每秒采样一次，记录时间、心率、原始数据
-- 内存缓冲最多 10000 条记录，界面显示最近 300 条
+- Connect to BLE heart rate devices (e.g. chest straps, wearables)
+- Real-time heart rate display (BPM)
+- Acquisition log: samples once per second, records timestamp, heart rate, raw data
+- Memory buffer up to 10000 records, UI shows last 300
 
-## 技术栈
+## Tech Stack
 
-- **Vite** - 构建工具
-- **React 19** - UI 框架
-- **TypeScript** - 类型安全
+- **Vite** - Build tool
+- **React 19** - UI framework
+- **TypeScript** - Type safety
 
-## 开发
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 构建
+## Build
 
 ```bash
 npm run build
 ```
 
-产物输出到 `dist/` 目录。
+Output goes to `dist/` directory.
 
-## 浏览器要求
+## Browser Requirements
 
-需要支持 [Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API) 的浏览器（如 Chrome、Edge），且需通过 HTTPS 或 localhost 访问。
+Requires a browser with [Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API) support (e.g. Chrome, Edge), and must be accessed via HTTPS or localhost.
