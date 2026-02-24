@@ -1,0 +1,61 @@
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.label {
+  color: var(--text-secondary);
+  min-width: 120px;
+}
+
+.yes {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.no {
+  color: var(--text-secondary);
+}
+
+.rawSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rawSection .label {
+  font-size: 12px;
+}
+
+.raw {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  background: var(--log-bg);
+  padding: 12px;
+  border-radius: 8px;
+  word-break: break-all;
+  border: 1px solid var(--border);
+}

@@ -59,6 +59,21 @@
   opacity: 0.85;
 }
 
+.btnDebug {
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btnDebug:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+}
+
 .btnDanger {
   border: none;
   background: var(--danger);

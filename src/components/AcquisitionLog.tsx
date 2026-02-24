@@ -24,6 +24,9 @@ export function AcquisitionLog({ entries }: AcquisitionLogProps) {
             <div key={`hr-${record.timestamp}-${i}`} className={styles.logEntry}>
               <span className={styles.logTime}>{record.time}</span>
               &nbsp; HR=<span className={styles.logHr}>{record.hr}</span>
+              {record.rrIntervals && record.rrIntervals.length > 0 && (
+                <> &nbsp; RR=[{record.rrIntervals.map((rr) => `${Math.round(rr)}ms`).join(', ')}]</>
+              )}
               &nbsp; RAW={record.raw}
             </div>
           ) : (

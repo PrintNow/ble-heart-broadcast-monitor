@@ -1,11 +1,13 @@
-import { AcquisitionLog, HeartRateCard, HeartRateChart } from './components';
+import { useState } from 'react';
+import { AcquisitionLog, HeartRateCard, HeartRateChart, PacketDebugPanel } from './components';
 import { useFavicon } from './hooks/useFavicon';
 import { useHeartRate } from './hooks/useHeartRate';
 import { isHeartRateRecord } from './types/heartRate';
 import styles from './App.module.css';
 
 function App() {
-  const { connected, heartRate, logEntries, error, connect, disconnect, clearLog } = useHeartRate();
+  const [debugExpanded, setDebugExpanded] = useState(false);
+  const { connected, heartRate, rrIntervalsSupport, packetDebug, logEntries, error, connect, disconnect, clearLog } = useHeartRate();
 
   useFavicon(connected, heartRate);
 
@@ -33,6 +35,7 @@ function App() {
         statusText={connected ? 'Connected' : 'Disconnected'}
         connected={connected}
         heartRate={heartRate}
+        rrIntervalsSupport={rrIntervalsSupport}
         actions={
           <>
             {connected ? (
@@ -47,11 +50,23 @@ function App() {
             <button type="button" onClick={clearLog} className={styles.btnSecondary}>
               Clear Log
             </button>
+            {connected && (
+              <button
+                type="button"
+                onClick={() => setDebugExpanded((v) => !v)}
+                className={styles.btnDebug}
+                title={debugExpanded ? 'Collapse debug' : 'Expand debug'}
+              >
+                {debugExpanded ? '▲ Debug' : '▼ Debug'}
+              </button>
+            )}
           </>
         }
       />
 
       {error && <div className={styles.error}>{error}</div>}
+
+      {connected && debugExpanded && <PacketDebugPanel info={packetDebug} />}
 
       <HeartRateChart entries={logEntries.filter(isHeartRateRecord)} />
 

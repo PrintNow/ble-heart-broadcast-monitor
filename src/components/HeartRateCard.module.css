@@ -92,6 +92,22 @@
   color: var(--text-secondary);
 }
 
+.rrStatus {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.rrSupported {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.rrUnsupported {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
 .actions {
   margin-top: 20px;
   display: flex;
