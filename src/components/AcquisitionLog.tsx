@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
-import type { HeartRateRecord } from '../types/heartRate';
+import type { LogEntry } from '../types/heartRate';
+import { isHeartRateRecord } from '../types/heartRate';
 import styles from './AcquisitionLog.module.css';
 
 interface AcquisitionLogProps {
-  entries: HeartRateRecord[];
+  entries: LogEntry[];
 }
 
 export function AcquisitionLog({ entries }: AcquisitionLogProps) {
@@ -18,13 +19,22 @@ export function AcquisitionLog({ entries }: AcquisitionLogProps) {
     <div className={styles.card}>
       <h4 className={styles.title}>Acquisition Log</h4>
       <div ref={containerRef} className={styles.logContainer}>
-        {entries.map((record, i) => (
-          <div key={`${record.timestamp}-${i}`} className={styles.logEntry}>
-            <span className={styles.logTime}>{record.time}</span>
-            &nbsp; HR=<span className={styles.logHr}>{record.hr}</span>
-            &nbsp; RAW={record.raw}
-          </div>
-        ))}
+        {entries.map((record, i) =>
+          isHeartRateRecord(record) ? (
+            <div key={`hr-${record.timestamp}-${i}`} className={styles.logEntry}>
+              <span className={styles.logTime}>{record.time}</span>
+              &nbsp; HR=<span className={styles.logHr}>{record.hr}</span>
+              &nbsp; RAW={record.raw}
+            </div>
+          ) : (
+            <div key={`conn-${record.timestamp}-${i}`} className={`${styles.logEntry} ${styles.logConnection}`}>
+              <span className={styles.logTime}>{record.time}</span>
+              &nbsp; <span className={record.type === 'connected' ? styles.logConnected : styles.logDisconnected}>
+                {record.type === 'connected' ? 'Connected' : 'Disconnected'}
+              </span>
+            </div>
+          )
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import type { HeartRateRecord } from '../types/heartRate';
+import type { ConnectionLogEntry, HeartRateRecord, LogEntry } from '../types/heartRate';
 import { HEART_RATE_MEASUREMENT_CHAR, HEART_RATE_SERVICE } from '../types/heartRate';
 import { bufferToHex } from '../utils/buffer';
 
@@ -7,10 +7,15 @@ const MAX_LOG = 300;
 const MAX_MEMORY = 10000;
 const SAMPLE_INTERVAL_MS = 1000;
 
+function createConnectionEntry(type: 'connected' | 'disconnected'): ConnectionLogEntry {
+  const now = Date.now();
+  return { timestamp: now, time: new Date(now).toLocaleTimeString(), type };
+}
+
 export function useHeartRate() {
   const [connected, setConnected] = useState(false);
   const [heartRate, setHeartRate] = useState<number | null>(null);
-  const [logEntries, setLogEntries] = useState<HeartRateRecord[]>([]);
+  const [logEntries, setLogEntries] = useState<LogEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const memoryBufferRef = useRef<HeartRateRecord[]>([]);
@@ -48,7 +53,7 @@ export function useHeartRate() {
     }
 
     setLogEntries((prev) => {
-      const next = [...prev, record];
+      const next: LogEntry[] = [...prev, record];
       return next.length > MAX_LOG ? next.slice(-MAX_LOG) : next;
     });
   }, []);
@@ -70,6 +75,10 @@ export function useHeartRate() {
       device.addEventListener('gattserverdisconnected', () => {
         setConnected(false);
         setHeartRate(null);
+        setLogEntries((prev) => {
+          const next: LogEntry[] = [...prev, createConnectionEntry('disconnected')];
+          return next.length > MAX_LOG ? next.slice(-MAX_LOG) : next;
+        });
       });
 
       const server = await device.gatt!.connect();
@@ -82,6 +91,10 @@ export function useHeartRate() {
       characteristic.addEventListener('characteristicvaluechanged', handleHeartRate);
 
       setConnected(true);
+      setLogEntries((prev) => {
+        const next: LogEntry[] = [...prev, createConnectionEntry('connected')];
+        return next.length > MAX_LOG ? next.slice(-MAX_LOG) : next;
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : '连接失败';
       setError(message);
@@ -93,6 +106,7 @@ export function useHeartRate() {
     const device = deviceRef.current;
     if (device?.gatt?.connected) {
       device.gatt.disconnect();
+      // gattserverdisconnected will fire and add the log
     }
     deviceRef.current = null;
     characteristicRef.current = null;
